@@ -1,0 +1,8 @@
+{
+  "name": "korex-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\start_korex.ps1"
+  }
+}

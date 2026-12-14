@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Start your technology career with a KOREX internship. Learn from experienced teams and work on practical projects.">
+  <title>Internships | KOREX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261218">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="index.html">KOREX<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About us</a>
+      <a href="clients.html">Clients</a>
+      <a href="careers.html">Careers</a>
+      <a class="active" href="internship.html">Internship</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-actions"><a class="button button-small button-outline" href="#internshipApplication">Apply for an internship</a></div>
+  </nav>
+</header>
+<main>
+  <section class="internship-hero">
+    <div class="container internship-hero-layout">
+      <div class="internship-hero-copy">
+        <span class="eyebrow">KOREX INTERNSHIPS</span>
+        <h1>Launch your <span>tech career.</span></h1>
+        <p>Work alongside experienced technology teams on practical projects and build your professional experience.</p>
+        <div class="internship-highlights">
+          <div class="glass-panel"><span class="pulse-dot"></span><strong>Practical Project Experience</strong></div>
+          <div class="glass-panel"><span class="pulse-dot"></span><strong>Experienced Mentorship</strong></div>
+        </div>
+      </div>
+      <figure class="internship-hero-image glass-panel">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Students collaborating on a technology project" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section container internship-application-section" id="internshipApplication" aria-labelledby="internship-form-heading">
+    <div class="section-heading">
+      <span class="eyebrow">TAKE THE FIRST STEP</span>
+      <h2 id="internship-form-heading">Apply for an <span>Internship</span></h2>
+      <p>Fill out the form below to start your journey with KOREX.</p>
+    </div>
+    <form class="glass-form internship-form" id="internshipForm">
+      <div class="form-section">
+        <h2>Personal Information</h2>
+        <div class="form-grid">
+          <label>First Name *<input type="text" name="firstName" autocomplete="given-name" required></label>
+          <label>Last Name *<input type="text" name="lastName" autocomplete="family-name" required></label>
+        </div>
+      </div>
+      <div class="form-section">
+        <h2>Contact Information</h2>
+        <div class="form-grid">
+          <label>Email Address *<input type="email" name="email" autocomplete="email" required></label>
+          <label>Phone Number *<input type="tel" name="phone" autocomplete="tel" required></label>
+        </div>
+      </div>
+      <div class="form-section">
+        <h2>Academic Information</h2>
+        <div class="form-grid">
+          <label>College/University *<input type="text" name="college" autocomplete="organization" required></label>
+          <label>Area of Interest *<input type="text" name="areaOfInterest" placeholder="e.g. Software Development, Data, QA" required></label>
+          <label>Current Year *
+            <select name="currentYear" required>
+              <option value="">Select Year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>Final Year</option>
+            </select>
+          </label>
+          <label>Location *<input type="text" name="location" autocomplete="address-level2" required></label>
+        </div>
+      </div>
+      <div class="form-section">
+        <h2>Skills &amp; Experience</h2>
+        <div class="form-grid">
+          <label>Technical Skills<textarea name="technicalSkills" rows="3" placeholder="List your relevant technical skills"></textarea></label>
+          <label>Previous Experience<textarea name="previousExperience" rows="3" placeholder="Share relevant projects or experience"></textarea></label>
+          <label>Availability *
+            <select name="availability" required>
+              <option value="">Select Availability</option><option>15 Days</option><option>30 Days</option><option>3 Months</option><option>6 Months</option>
+            </select>
+          </label>
+          <label class="form-span-two">Why do you want to intern at KOREX? (Optional)<textarea name="motivation" rows="4"></textarea></label>
+        </div>
+      </div>
+      <p class="form-message">Submitting opens your default email app. Review and send the draft to complete your application.</p>
+      <button class="button button-primary submit-button" type="submit">Submit Application ↗</button>
+      <p class="form-message" id="internshipMessage" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a class="brand" href="index.html">KOREX<span>.</span></a><p>Thoughtful technology for a changing world.</p></div>
+    <div><h4>Explore</h4><a href="services.html">Services</a><a href="about.html">About us</a><a href="clients.html">Clients</a><a href="careers.html">Careers</a><a href="internship.html">Internship</a></div>
+    <div><h4>Connect</h4><a href="index.html#contact">Contact</a><a href="careers.html">Join our team</a></div>
+    <div><h4>Portal</h4><a href="admin.html">Admin access</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="year"></span> KOREX. All rights reserved.</span><span>Think beyond limits.</span></div>
+</footer>
+<script src="js/main.js?v=20261218"></script>
+<script src="js/internship.js?v=20261218"></script>
+</body>
+</html>

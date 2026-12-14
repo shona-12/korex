@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KOREX administrator sign-in.">
+  <title>Admin Login | KOREX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page" data-admin-page="login">
+<header class="site-header">
+  <nav class="nav container" aria-label="Admin login navigation">
+    <a class="brand" href="index.html">KOREX<span>.</span></a>
+    <a class="button button-small button-outline" href="index.html">← Back to Website</a>
+  </nav>
+</header>
+<main class="admin-wrap">
+  <form class="glass-form admin-card admin-login-card" id="adminForm" method="post" novalidate>
+    <span class="eyebrow">KOREX ADMIN PORTAL</span>
+    <h1>Welcome <span>back.</span></h1>
+    <p>Sign in to manage services, jobs and candidate enquiries.</p>
+    <label>Email address<input type="email" name="email" id="adminEmail" autocomplete="username" placeholder="Admin email" required></label>
+    <label>Password
+      <span class="password-control"><input type="password" name="password" id="adminPassword" autocomplete="current-password" placeholder="Enter your password" required><button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">Show</button></span>
+    </label>
+    <div class="login-options"><label class="remember-option"><input type="checkbox" id="rememberMe"> Remember me on this device</label><a href="forgot-password.html">Forgot password?</a></div>
+    <button class="button button-primary submit-button" type="submit">Login to Dashboard ↗</button>
+    <p class="form-message" id="adminMessage" role="status" aria-live="polite"></p>
+  </form>
+</main>
+<footer class="site-footer admin-login-footer"><div class="container footer-bottom"><span>© <span id="year"></span> KOREX. All rights reserved.</span><a href="index.html">Back to Website</a></div></footer>
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

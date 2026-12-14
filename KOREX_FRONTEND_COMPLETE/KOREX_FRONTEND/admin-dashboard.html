@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KOREX administrator dashboard.">
+  <title>Admin Dashboard | KOREX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-dashboard-page" data-admin-page="dashboard">
+<div class="admin-shell">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <a class="brand admin-brand" href="index.html">KOREX<span>.</span></a>
+    <span class="sidebar-label">MANAGEMENT</span>
+    <nav aria-label="Admin dashboard navigation">
+      <button class="sidebar-link active" data-view="dashboard"><span>◫</span> Dashboard</button>
+      <button class="sidebar-link" data-view="services"><span>◇</span> Services</button>
+      <button class="sidebar-link" data-view="jobs"><span>▤</span> Careers / Job Openings</button>
+      <button class="sidebar-link" data-view="applications"><span>▣</span> Resumes / Applications</button>
+      <button class="sidebar-link" data-view="messages"><span>✉</span> Contact Messages</button>
+      <button class="sidebar-link" data-view="settings"><span>⚙</span> Website Settings</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <a class="sidebar-link sidebar-anchor" href="index.html"><span>↗</span> Back to Website</a>
+      <button class="sidebar-link logout-link" id="logoutButton"><span>⇥</span> Logout</button>
+      <small>Database-backed admin portal</small>
+    </div>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <button class="admin-menu-toggle" id="adminMenuToggle" aria-label="Toggle dashboard menu" aria-expanded="false">☰</button>
+      <div><span class="eyebrow">KOREX MANAGEMENT</span><h1 id="adminPageTitle">Dashboard</h1></div>
+      <div class="admin-top-actions"><span class="demo-pill">ADMIN</span><a class="button button-small button-outline" href="index.html">View Website ↗</a></div>
+    </header>
+    <main class="admin-workspace" id="adminWorkspace" aria-live="polite">
+      <p class="empty-state">Loading your dashboard…</p>
+    </main>
+  </div>
+</div>
+<dialog class="admin-dialog" id="adminDialog" aria-labelledby="dialogTitle">
+  <div id="dialogContent"></div>
+</dialog>
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

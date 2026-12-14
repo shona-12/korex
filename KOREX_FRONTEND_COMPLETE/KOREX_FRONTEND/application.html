@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apply for a career opportunity at KOREX.">
+  <title>Job Application | KOREX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="index.html">KOREX<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About us</a><a href="clients.html">Clients</a>
+      <a class="active" href="careers.html">Careers</a><a href="internship.html">Internship</a><a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-actions"><a class="button button-small button-outline" href="careers.html">Back to careers</a></div>
+  </nav>
+</header>
+<main class="application-wrap">
+  <div class="container application-layout">
+    <div class="application-intro">
+      <span class="eyebrow">CAREER APPLICATION</span>
+      <h1>Your next chapter <span>starts here.</span></h1>
+      <p>Complete the details below to apply for the selected role. Fields marked * are required.</p>
+      <div class="application-aside glass-panel"><strong>Before you submit</strong><p>Use accurate contact and education details. Upload your resume in PDF, DOC or DOCX format (maximum 5 MB).</p></div>
+    </div>
+    <form class="glass-form application-form" id="applicationForm" novalidate>
+      <div class="selected-position">
+        <small>APPLYING FOR</small>
+        <input type="text" id="position" name="position" value="" readonly aria-label="Selected job position">
+      </div>
+      <div class="form-section">
+        <h2>Personal details</h2>
+        <div class="form-grid">
+          <label>Full name *<input type="text" name="fullName" id="fullName" autocomplete="name" placeholder="Enter your full name" required></label>
+          <label>Contact number *<input type="tel" name="phone" id="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. +91 98765 43210" required></label>
+          <label>Email address *<input type="email" name="email" id="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label class="form-span-two">Full address *<textarea name="address" id="address" autocomplete="street-address" rows="3" placeholder="House / street, city, state, postal code" required></textarea></label>
+        </div>
+      </div>
+      <div class="form-section">
+        <h2>Education details</h2>
+        <div class="form-grid">
+          <label>College name *<input type="text" name="college" id="college" autocomplete="organization" placeholder="College or university" required></label>
+          <label>Qualification *<select name="qualification" id="qualification" required><option value="">Select qualification</option><option>B.E.</option><option>B.Tech</option><option>B.Sc</option><option>BCA</option><option>M.E.</option><option>M.Tech</option><option>MCA</option><option>MBA</option><option>Other</option></select></label>
+          <label>CGPA / Percentage *<input type="number" name="cgpa" id="cgpa" placeholder="e.g. 8.5 or 85" min="0" max="100" step="0.01" required><small>Enter CGPA on a 0–10 scale or percentage on a 0–100 scale.</small></label>
+          <label>Graduation year *<input type="number" name="graduationYear" id="graduationYear" placeholder="e.g. 2025" min="1950" max="2100" step="1" required></label>
+        </div>
+      </div>
+      <div class="form-section">
+        <h2>Resume</h2>
+        <label class="upload-label">Upload resume *<input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required><small>PDF, DOC or DOCX · Maximum 5 MB</small></label>
+      </div>
+      <button class="button button-primary submit-button" type="submit">Submit Application ↗</button>
+      <p id="applicationMessage" class="form-message" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a class="brand" href="index.html">KOREX<span>.</span></a><p>Thoughtful technology for a changing world.</p></div>
+    <div><h4>Explore</h4><a href="services.html">Services</a><a href="about.html">About us</a><a href="clients.html">Clients</a><a href="careers.html">Careers</a></div>
+    <div><h4>Connect</h4><a href="index.html#contact">Contact</a><a href="careers.html">Join our team</a></div>
+    <div><h4>Portal</h4><a href="admin.html">Admin access</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="year"></span> KOREX. All rights reserved.</span><span>Think beyond limits.</span></div>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/application.js"></script>
+</body>
+</html>
