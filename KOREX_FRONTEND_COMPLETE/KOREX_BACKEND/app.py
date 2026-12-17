@@ -33,6 +33,7 @@ def create_app():
     from routes.projects import projects_bp
     from routes.careers import careers_bp
     from routes.applications import applications_bp
+    from routes.internship_applications import internship_applications_bp
     from routes.messages import messages_bp
     from routes.dashboard import dashboard_bp
     from routes.settings import settings_bp
@@ -42,6 +43,7 @@ def create_app():
     app.register_blueprint(projects_bp)
     app.register_blueprint(careers_bp)
     app.register_blueprint(applications_bp)
+    app.register_blueprint(internship_applications_bp)
     app.register_blueprint(messages_bp)
     app.register_blueprint(dashboard_bp)
     app.register_blueprint(settings_bp)
@@ -56,7 +58,7 @@ def create_app():
             return jsonify(
                 status="error",
                 message="DATABASE_URL is not configured in KOREX_BACKEND/.env.",
-                database="korex_db",
+                database="korex",
             ), 503
         try:
             database_url = make_url(app.config["SQLALCHEMY_DATABASE_URI"])
@@ -64,20 +66,20 @@ def create_app():
             return jsonify(
                 status="error",
                 message="DATABASE_URL is invalid. URL-encode special characters in the password.",
-                database="korex_db",
+                database="korex",
             ), 503
         if (
             database_url.drivername != "mysql+pymysql"
             or database_url.host not in {"localhost", "127.0.0.1"}
             or database_url.port not in {None, 3306}
-            or database_url.database != "korex_db"
+            or database_url.database != "korex"
             or database_url.username != "root"
             or not database_url.password
         ):
             return jsonify(
                 status="error",
-                message="DATABASE_URL must target root@localhost:3306/korex_db using mysql+pymysql and include a password.",
-                database="korex_db",
+                message="DATABASE_URL must target root@localhost:3306/korex using mysql+pymysql and include a password.",
+                database="korex",
             ), 503
         try:
             with db.engine.connect() as connection:
@@ -94,9 +96,9 @@ def create_app():
             return jsonify(
                 status="error",
                 message="KOREX backend could not connect to MySQL. Check DATABASE_URL, credentials, and database permissions.",
-                database="korex_db",
+                database="korex",
             ), 503
-        if selected_database != "korex_db":
+        if selected_database != "korex":
             app.logger.error(
                 "Database health check selected unexpected schema: %r",
                 selected_database,
@@ -104,12 +106,12 @@ def create_app():
             return jsonify(
                 status="error",
                 message="KOREX backend could not connect to MySQL.",
-                database="korex_db",
+                database="korex",
             ), 503
         return jsonify(
             status="success",
             message="KOREX backend connected to MySQL",
-            database="korex_db",
+            database="korex",
         ), 200
 
     @app.cli.command("seed-admin")

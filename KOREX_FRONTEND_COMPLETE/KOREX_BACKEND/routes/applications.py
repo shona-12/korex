@@ -3,7 +3,7 @@ from datetime import date
 from flask import Blueprint, request, jsonify, send_from_directory, current_app
 from werkzeug.utils import secure_filename
 from sqlalchemy.exc import SQLAlchemyError
-from extensions import db
+from extensions import db, limiter
 from models import JobOpening, Application, Resume
 from file_validation import has_valid_resume_content
 from routes.auth import admin_required, log_activity
@@ -34,6 +34,7 @@ def application_json(application):
 
 
 @applications_bp.post("/applications")
+@limiter.limit("5 per minute")
 def submit_application():
     data = request.form
     required = ("fullName","phone","email","college","address","qualification","cgpa","graduationYear","jobId")

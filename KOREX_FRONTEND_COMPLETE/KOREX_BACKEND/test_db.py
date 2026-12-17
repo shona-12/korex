@@ -8,7 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from config import Config
 
 
-EXPECTED_DATABASE = "korex_db"
+EXPECTED_DATABASE = "korex"
 
 
 def main():
@@ -28,7 +28,7 @@ def main():
         or url.username != "root"
         or not url.password
     ):
-        print("MySQL connection failed: set DATABASE_URL for root@localhost:3306/korex_db, including the URL-encoded password.")
+        print("MySQL connection failed: set DATABASE_URL for root@localhost:3306/korex, including the URL-encoded password.")
         return 1
 
     engine = None

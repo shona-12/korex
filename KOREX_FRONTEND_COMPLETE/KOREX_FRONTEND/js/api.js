@@ -1,6 +1,10 @@
 (function () {
   const configuredBase = document.querySelector('meta[name="korex-api-base"]');
-  const baseUrl = (window.KOREX_API_BASE_URL || (configuredBase && configuredBase.content) || "http://127.0.0.1:5000/api").replace(/\/+$/, "");
+  const localHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  const defaultBase = localHost
+    ? `${window.location.protocol}//${window.location.hostname}:5000/api`
+    : "http://127.0.0.1:5000/api";
+  const baseUrl = (window.KOREX_API_BASE_URL || (configuredBase && configuredBase.content) || defaultBase).replace(/\/+$/, "");
   let csrfToken = "";
 
   class ApiError extends Error {

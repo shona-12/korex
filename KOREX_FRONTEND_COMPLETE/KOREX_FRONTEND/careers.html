@@ -44,9 +44,21 @@
       </article>
     </div>
     <aside class="career-hiring-update" aria-label="Current hiring update">
-      <span class="eyebrow">CURRENT HIRING FOCUS</span>
-      <p>We recently closed all technical roles. At the moment, we are prioritizing business and sales hiring. New technical openings will be announced when available.</p>
+      <span class="eyebrow">CURRENT OPENINGS</span>
+      <p>Explore active opportunities below. The listings are updated as roles become available.</p>
     </aside>
+  </section>
+  <section class="section container" id="openings" aria-labelledby="openings-heading">
+    <div class="jobs-intro">
+      <div>
+        <span class="eyebrow">JOIN OUR TEAM</span>
+        <h2 id="openings-heading">Current job openings</h2>
+      </div>
+      <p>Explore active roles at KOREX and apply directly online.</p>
+    </div>
+    <div class="job-list" id="publicJobs" aria-live="polite" aria-busy="true">
+      <p class="empty-state" role="status">Loading active openings…</p>
+    </div>
   </section>
   <section class="section section-cta careers-contact">
     <div class="container cta-panel glass-panel">
@@ -69,6 +81,8 @@
   </div>
   <div class="container footer-bottom"><span>© <span id="year"></span> KOREX. All rights reserved.</span><span>Think beyond limits.</span></div>
 </footer>
+<script src="js/api.js"></script>
+<script src="js/careers.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

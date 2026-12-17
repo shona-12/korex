@@ -166,6 +166,26 @@ class WebsiteSettings(db.Model):
     updated_at = db.Column(db.DateTime, default=utcnow_naive, onupdate=utcnow_naive)
 
 
+class InternshipApplication(db.Model):
+    __tablename__ = "internship_applications"
+
+    id = db.Column(db.Integer, primary_key=True)
+    first_name = db.Column(db.String(100), nullable=False)
+    last_name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(255), nullable=False, index=True)
+    phone = db.Column(db.String(30), nullable=False)
+    college = db.Column(db.String(255), nullable=False)
+    area_of_interest = db.Column(db.String(255), nullable=False)
+    current_year = db.Column(db.String(50), nullable=False)
+    location = db.Column(db.String(255), nullable=False)
+    technical_skills = db.Column(db.Text)
+    previous_experience = db.Column(db.Text)
+    availability = db.Column(db.String(50), nullable=False)
+    motivation = db.Column(db.Text)
+    status = db.Column(db.String(30), default="NEW", nullable=False, index=True)
+    created_at = db.Column(db.DateTime, default=utcnow_naive, nullable=False)
+    updated_at = db.Column(db.DateTime, default=utcnow_naive, onupdate=utcnow_naive)
+
 def seed_admin():
     email = os.getenv("ADMIN_EMAIL", "").strip().lower()
     password = os.getenv("ADMIN_INITIAL_PASSWORD", "")

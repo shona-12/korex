@@ -47,24 +47,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const contactForm = document.getElementById("contactForm");
   if (contactForm) {
+    let isSubmitting = false;
     contactForm.addEventListener("submit", async event => {
       event.preventDefault();
       const msg = document.getElementById("contactMessage");
       const button = contactForm.querySelector("button[type='submit']");
-      if (!msg || !button) return;
+      if (!msg || !button || isSubmitting) return;
       const originalText = button.textContent;
       msg.textContent = "";
       msg.classList.remove("is-error", "is-success");
+      isSubmitting = true;
       button.disabled = true;
       button.textContent = "Sending…";
       try {
-        msg.textContent = "Thank you. Your enquiry has been received.";
+        const formData = new FormData(contactForm);
+        const result = await window.KorexAPI.post("/messages", {
+          name: formData.get("name"),
+          email: formData.get("email"),
+          phone: formData.get("phone"),
+          subject: formData.get("subject"),
+          message: formData.get("message")
+        });
+        msg.textContent = result && result.message
+          ? result.message
+          : "Thank you. Your enquiry has been received.";
         msg.classList.add("is-success");
         contactForm.reset();
       } catch (error) {
-        msg.textContent = "Thank you. Your enquiry could not be submitted.";
+        msg.textContent = error && error.message
+          ? error.message
+          : "Your enquiry could not be sent. Please try again.";
         msg.classList.add("is-error");
       } finally {
+        isSubmitting = false;
         button.disabled = false;
         button.textContent = originalText;
       }

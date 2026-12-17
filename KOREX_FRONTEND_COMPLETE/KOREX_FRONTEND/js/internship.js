@@ -4,22 +4,57 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const message = document.getElementById("internshipMessage");
   const submitButton = form.querySelector("button[type='submit']");
+  let isSubmitting = false;
 
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (isSubmitting || !form.reportValidity()) return;
 
     const formData = new FormData(form);
-    const body = Array.from(formData.entries())
-      .map(([key, value]) => `${key.replace(/([A-Z])/g, " $1")}: ${String(value).trim()}`)
-      .join("\n");
-    const subject = `KOREX Internship Application - ${formData.get("firstName")} ${formData.get("lastName")}`;
-
-    message.textContent = "Opening your email app with the application details. Review and send the draft to complete your application.";
-    message.classList.remove("is-error");
-    message.classList.add("is-success");
+    const text = name => String(formData.get(name) || "").trim();
+    const application = {
+      firstName: text("firstName"),
+      lastName: text("lastName"),
+      email: text("email"),
+      phone: text("phone"),
+      college: text("college"),
+      areaOfInterest: text("areaOfInterest"),
+      currentYear: text("currentYear"),
+      location: text("location"),
+      technicalSkills: text("technicalSkills"),
+      previousExperience: text("previousExperience"),
+      availability: text("availability"),
+      motivation: text("motivation")
+    };
+    const originalText = submitButton.textContent;
+    isSubmitting = true;
     submitButton.disabled = true;
-    window.location.href = `mailto:careers@korex.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.setTimeout(() => { submitButton.disabled = false; }, 1500);
+    submitButton.textContent = "Sending...";
+    message.textContent = "";
+    message.classList.remove("is-error", "is-success");
+
+    try {
+      const result = await window.KorexAPI.post("/internship-applications", application);
+      if (!result || !result.message || !result.applicationId) {
+        throw new Error("The server did not confirm your application. Please try again.");
+      }
+      form.reset();
+      message.textContent = result.message;
+      message.classList.add("is-success");
+    } catch (error) {
+      const fieldErrors = error && error.payload && error.payload.fields;
+      const details = fieldErrors && typeof fieldErrors === "object"
+        ? Object.entries(fieldErrors).map(([field, detail]) => `${field}: ${detail}`).join(" ")
+        : "";
+      message.textContent = [
+        error && error.message ? error.message : "Your application could not be submitted. Please try again.",
+        details
+      ].filter(Boolean).join(" ");
+      message.classList.add("is-error");
+    } finally {
+      isSubmitting = false;
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
+    }
   });
 });

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/admin.css?v=dashboard-improvements">
 </head>
 <body class="admin-dashboard-page" data-admin-page="dashboard">
 <div class="admin-shell">
@@ -21,6 +21,7 @@
       <button class="sidebar-link" data-view="services"><span>◇</span> Services</button>
       <button class="sidebar-link" data-view="jobs"><span>▤</span> Careers / Job Openings</button>
       <button class="sidebar-link" data-view="applications"><span>▣</span> Resumes / Applications</button>
+      <button class="sidebar-link" data-view="internshipApplications"><span>✦</span> Internship Applications</button>
       <button class="sidebar-link" data-view="messages"><span>✉</span> Contact Messages</button>
       <button class="sidebar-link" data-view="settings"><span>⚙</span> Website Settings</button>
     </nav>
@@ -34,8 +35,18 @@
     <header class="admin-topbar">
       <button class="admin-menu-toggle" id="adminMenuToggle" aria-label="Toggle dashboard menu" aria-expanded="false">☰</button>
       <div><span class="eyebrow">KOREX MANAGEMENT</span><h1 id="adminPageTitle">Dashboard</h1></div>
-      <div class="admin-top-actions"><span class="demo-pill">ADMIN</span><a class="button button-small button-outline" href="index.html">View Website ↗</a></div>
+      <div class="admin-top-actions">
+        <span class="demo-pill">ADMIN</span>
+        <button class="button button-small button-outline admin-export-button" id="exportWorkbookButton" type="button" title="Export all available admin data to Excel">
+          <span aria-hidden="true">▦</span><span class="button-label">Export Excel</span>
+        </button>
+        <button class="button button-small button-outline admin-refresh-button" id="refreshDashboardButton" type="button" aria-label="Refresh dashboard data" title="Refresh dashboard data">
+          <span aria-hidden="true">↻</span>
+        </button>
+        <a class="button button-small button-outline" href="index.html">View Website ↗</a>
+      </div>
     </header>
+    <p class="admin-action-status" id="adminActionStatus" role="status" aria-live="polite" hidden></p>
     <main class="admin-workspace" id="adminWorkspace" aria-live="polite">
       <p class="empty-state">Loading your dashboard…</p>
     </main>
@@ -44,7 +55,8 @@
 <dialog class="admin-dialog" id="adminDialog" aria-labelledby="dialogTitle">
   <div id="dialogContent"></div>
 </dialog>
-<script src="js/api.js"></script>
-<script src="js/admin.js"></script>
+<script src="js/api.js?v=local-host-api"></script>
+<script src="js/vendor/exceljs.min.js"></script>
+<script src="js/admin.js?v=dashboard-improvements-2"></script>
 </body>
 </html>

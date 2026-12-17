@@ -54,7 +54,7 @@ try {
     $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secret)
     $plain = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
     $encoded = [Uri]::EscapeDataString($plain)
-    $databaseUrl = "mysql+pymysql://root:$encoded@localhost:3306/korex_db"
+    $databaseUrl = "mysql+pymysql://<db_user>:<db_password>@localhost:3306/korex_db"
     $found = $false
     $lines = foreach ($line in Get-Content .env) {
         if ($line -match '^\s*DATABASE_URL\s*=') {
@@ -116,7 +116,8 @@ Redis dependency while developing, but counters are lost on restart and are
 not shared across workers. For production, install/run Redis and configure
 `RATELIMIT_STORAGE_URI=redis://localhost:6379/0` (use a protected Redis URL in
 deployment). `APP_ENV=production` refuses to start with in-memory rate-limit
-storage.
+storage. Public form submissions and password recovery have endpoint-specific
+limits; authenticated admin reads are not subject to a shared hourly IP limit.
 
 ## 6. Production deployment
 
@@ -141,14 +142,20 @@ check the public API endpoints, and open the site. Configure `DATABASE_URL` in
 data. It reports database/API failures without claiming the site is connected.
 
 Alternatively, open `KOREX_FRONTEND` in VS Code and use Live Server. The shared
-frontend client is `KOREX_FRONTEND/js/api.js`; its default API base is
-`http://127.0.0.1:5000/api`. For another backend URL, set
+frontend client is `KOREX_FRONTEND/js/api.js`; on localhost it uses the same
+loopback hostname as the frontend (localhost or 127.0.0.1) on port 5000. Use
+the same hostname for both frontend and backend so browser session cookies work.
+For another backend URL, set
 `window.KOREX_API_BASE_URL` before loading `js/api.js`, or add a
 `<meta name="korex-api-base" content="https://your-api.example/api">` element
 to each page's `<head>`. If Live Server uses another origin, add that exact
 origin to `CORS_ORIGINS` and restart Flask.
 
 Do not open the frontend through `file://`; browser cookie and CORS behavior may not work.
+The admin dashboard bundles ExcelJS locally for authenticated workbook exports.
+Its activity worksheet contains only the latest 10 entries because that is the
+limit of the existing dashboard API response; the export report identifies this
+limitation.
 
 ## 8. Login and testing
 
